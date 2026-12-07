@@ -1,0 +1,24 @@
+{
+  "t_start": "2026-12-07T04:08:15Z",
+  "t_leak": "2026-12-07T04:08:53Z",
+  "t_oom": "2026-12-07T04:09:01Z",
+  "t_alert": "2026-12-07T04:09:10Z",
+  "t_ready": "2026-12-07T04:09:05Z",
+  "alerts_fired": [
+    "AnswerCheckHigh5xxRate",
+    "AnswerCheckPodRestarted"
+  ],
+  "mttd_from_oom_seconds": 9.0,
+  "mttd_from_leak_seconds": 17.0,
+  "mttd_nearest_15s": 15,
+  "mttr_seconds": 4.0,
+  "restarts": 1,
+  "k6": {
+    "file": "results/drill-oom-k6.json",
+    "requests": 4481,
+    "failed": 236,
+    "failed_pct": 5.2667,
+    "p95_ms": 154.61,
+    "p99_ms": 294.26
+  }
+}
