@@ -1,0 +1,392 @@
+data.oci_core_images.ubuntu: Reading...
+data.oci_core_images.ubuntu: Read complete after 0s [id=CoreImagesDataSource-2875760487]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # oci_bastion_bastion.cfd will be created
+  + resource "oci_bastion_bastion" "cfd" {
+      + bastion_type                  = "STANDARD"
+      + client_cidr_block_allow_list  = [
+          + "0.0.0.0/0",
+        ]
+      + compartment_id                = "<redacted-ocid>"
+      + defined_tags                  = (known after apply)
+      + dns_proxy_status              = (known after apply)
+      + freeform_tags                 = (known after apply)
+      + id                            = (known after apply)
+      + lifecycle_details             = (known after apply)
+      + max_session_ttl_in_seconds    = 10800
+      + max_sessions_allowed          = (known after apply)
+      + name                          = "cfdbastion"
+      + phone_book_entry              = (known after apply)
+      + private_endpoint_ip_address   = (known after apply)
+      + security_attributes           = (known after apply)
+      + state                         = (known after apply)
+      + static_jump_host_ip_addresses = (known after apply)
+      + system_tags                   = (known after apply)
+      + target_subnet_id              = (known after apply)
+      + target_vcn_id                 = (known after apply)
+      + time_created                  = (known after apply)
+      + time_updated                  = (known after apply)
+    }
+
+  # oci_core_instance.node will be created
+  + resource "oci_core_instance" "node" {
+      + availability_domain                 = "lwiN:UK-LONDON-1-AD-2"
+      + boot_volume_id                      = (known after apply)
+      + capacity_reservation_id             = (known after apply)
+      + compartment_id                      = "<redacted-ocid>"
+      + compute_cluster_id                  = (known after apply)
+      + dedicated_vm_host_id                = (known after apply)
+      + defined_tags                        = (known after apply)
+      + display_name                        = "cfd-node"
+      + extended_metadata                   = (known after apply)
+      + fault_domain                        = (known after apply)
+      + freeform_tags                       = (known after apply)
+      + hostname_label                      = (known after apply)
+      + id                                  = (known after apply)
+      + image                               = (known after apply)
+      + instance_configuration_id           = (known after apply)
+      + ipxe_script                         = (known after apply)
+      + is_ai_enterprise_enabled            = (known after apply)
+      + is_cross_numa_node                  = (known after apply)
+      + is_pv_encryption_in_transit_enabled = (known after apply)
+      + launch_mode                         = (known after apply)
+      + metadata                            = {
+          + "ssh_authorized_keys" = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDE+rXvCWUOqUtqwydBmwYskF58jSP5POOTlHoya6LNw4cfSzb2y0hafwCbQrSAaJPEEmEx7qVHVg+WFE/lQOveh72XTXiV7angX0y8V1G3LguQ3SYVcyY2wkEYOqHfpkXGKnHqcyfGckYAqrV4GobmTracNgwCwemLzNrtBFcDeo4rbchrD3fdPZ+olxRbKqBevoiePAEAWuyMLsw4ejb+isyHEfcWGNBAS/5u20wL6r66AE2cqrqvupYAqNlPZTwHaJw/ubKkUvUQAsZPDrcI9dLoharL/sxBnv3+GC0A6ocnDofv1YST6Gc+bG5+TBGelgp83+szb7XaHvs0QYLEeRXjKJYgX2xwcxwGl5DM+5+abLwLM8v91yqDzOdzrbxrB9S9Nwovc7xous+Noh3gg4rBx6Xeww33rOpclMteqTzLbccL9d30jpapLN72Lr6LEGhAMnrgPHkdiLB9HVyWv+hxPC+G7+aoaszhwc6LCKvEkpI8EOZeB8jrKBgDx0zdvZohdcq7rpm2EFMgh3xKga4cEr5TDfnbJHtNh7eK5dOtI/2RmJ2MTp9Vl1R6mSqfeXkHKLhPJnEG6XIgNtxYGjoi8Q+cnADRcAXY6zH+KqlfAw0Mo71euoBoKgyswvBQU2HI0knvwjLO7uf+mcxV7MHOW1d7DpK5Hs8uM7Z9mQ== cfd-bastion"
+          + "user_data"           = "IyEvdXNyL2Jpbi9lbnYgYmFzaApzZXQgLWV1eG8gcGlwZWZhaWwKCiMgRGVhZC1tYW4ncyBzd2l0Y2g6IGF1dG8tcG93ZXJvZmYgVk0gYWZ0ZXIgZGVhZG1hbl9taW51dGVzIHRvIGNhcCB0cmlhbCBjcmVkaXQgYnVybi4Kc3lzdGVtZC1ydW4gLS11bml0PWNmZC1kZWFkbWFuLXBvd2Vyb2ZmIC0tb24tYWN0aXZlPTkwbSAvc2Jpbi9wb3dlcm9mZgoKIyBPQ0kgVWJ1bnR1IGltYWdlcyBibG9jayBub24tMjIgaW5ncmVzcyBpbiBpcHRhYmxlcyBieSBkZWZhdWx0OyBhbGxvdyBpbnRlcm5hbCBWQ04gQ0lEUiBwZXJzaXN0ZW50bHkuCmNhdCA+L2V0Yy9zeXN0ZW1kL3N5c3RlbS9jZmQtdmNuLWZpcmV3YWxsLnNlcnZpY2UgPDwnRU9GJwpbVW5pdF0KRGVzY3JpcHRpb249QWxsb3cgaW50ZXJuYWwgVkNOIGluZ3Jlc3MgZm9yIGszcyBhbmQgQmFzdGlvbiBwb3J0LWZvcndhcmRpbmcKQWZ0ZXI9bmV0d29yay50YXJnZXQgbmV0ZmlsdGVyLXBlcnNpc3RlbnQuc2VydmljZQoKW1NlcnZpY2VdClR5cGU9b25lc2hvdApFeGVjU3RhcnQ9L2Jpbi9zaCAtYyAnaXB0YWJsZXMgLUMgSU5QVVQgLXMgMTAuMjEuMC4wLzE2IC1qIEFDQ0VQVCB8fCBpcHRhYmxlcyAtSSBJTlBVVCAxIC1zIDEwLjIxLjAuMC8xNiAtaiBBQ0NFUFQnClJlbWFpbkFmdGVyRXhpdD15ZXMKCltJbnN0YWxsXQpXYW50ZWRCeT1tdWx0aS11c2VyLnRhcmdldApFT0YKc3lzdGVtY3RsIGRhZW1vbi1yZWxvYWQKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBjZmQtdmNuLWZpcmV3YWxsLnNlcnZpY2UKCiMgV2FpdCBmb3IgdGhlIHBhcmF2aXJ0dWFsaXplZCA1MCBHQiBibG9jayB2b2x1bWUgYW5kIG1vdW50IGF0IGszcyBsb2NhbC1wYXRoIHN0b3JhZ2UuCkRFVj0iIgpmb3IgXyBpbiAkKHNlcSAxIDkwKTsgZG8KICBpZiBbWyAtYiAvZGV2L29yYWNsZW9jaS9vcmFjbGV2ZGIgXV07IHRoZW4KICAgIERFVj0iL2Rldi9vcmFjbGVvY2kvb3JhY2xldmRiIgogICAgYnJlYWsKICBlbGlmIFtbIC1iIC9kZXYvc2RiIF1dOyB0aGVuCiAgICBERVY9Ii9kZXYvc2RiIgogICAgYnJlYWsKICBmaQogIHNsZWVwIDIKZG9uZQppZiBbWyAtbiAiJERFViIgXV07IHRoZW4KICBpZiAhIGJsa2lkICIkREVWIiA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIG1rZnMuZXh0NCAtRiAtTCBjZmQtcHJvbSAiJERFViIKICBmaQogIG1rZGlyIC1wIC92YXIvbGliL3JhbmNoZXIvazNzL3N0b3JhZ2UKICBpZiAhIGdyZXAgLXEgJy92YXIvbGliL3JhbmNoZXIvazNzL3N0b3JhZ2UnIC9ldGMvZnN0YWI7IHRoZW4KICAgIGVjaG8gIkxBQkVMPWNmZC1wcm9tIC92YXIvbGliL3JhbmNoZXIvazNzL3N0b3JhZ2UgZXh0NCBkZWZhdWx0cyxub2ZhaWwgMCAyIiA+PiAvZXRjL2ZzdGFiCiAgZmkKICBtb3VudCAvdmFyL2xpYi9yYW5jaGVyL2szcy9zdG9yYWdlCmZpCgojIFByZS1jb25maWd1cmUgazNzIFRyYWVmaWsgd2l0aCBzdGF0aWMgTm9kZVBvcnQgMzAwODAgYW5kIFByb21ldGhldXMgbWV0cmljcyBvbiA6OTEwMC4KbWtkaXIgLXAgL3Zhci9saWIvcmFuY2hlci9rM3Mvc2VydmVyL21hbmlmZXN0cwpjYXQgPi92YXIvbGliL3JhbmNoZXIvazNzL3NlcnZlci9tYW5pZmVzdHMvdHJhZWZpay1jb25maWcueWFtbCA8PCdFT0YnCmFwaVZlcnNpb246IGhlbG0uY2F0dGxlLmlvL3YxCmtpbmQ6IEhlbG1DaGFydENvbmZpZwptZXRhZGF0YToKICBuYW1lOiB0cmFlZmlrCiAgbmFtZXNwYWNlOiBrdWJlLXN5c3RlbQpzcGVjOgogIHZhbHVlc0NvbnRlbnQ6IHwtCiAgICBwb3J0czoKICAgICAgd2ViOgogICAgICAgIG5vZGVQb3J0OiAzMDA4MAogICAgbWV0cmljczoKICAgICAgcHJvbWV0aGV1czoKICAgICAgICBlbnRyeVBvaW50OiBtZXRyaWNzCiAgICAgICAgYWRkSW50ZXJuYWxzTGFiZWxzOiB0cnVlCiAgICAgICAgYWRkU2VydmljZXNMYWJlbHM6IHRydWUKRU9GCgppZiAhIGNvbW1hbmQgLXYgY3VybCA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICBleHBvcnQgREVCSUFOX0ZST05URU5EPW5vbmludGVyYWN0aXZlCiAgYXB0LWdldCAtbyBEUGtnOjpMb2NrOjpUaW1lb3V0PTEyMCB1cGRhdGUKICBhcHQtZ2V0IC1vIERQa2c6OkxvY2s6OlRpbWVvdXQ9MTIwIGluc3RhbGwgLXkgY3VybApmaQoKY3VybCAtc2ZMIGh0dHBzOi8vZ2V0Lmszcy5pbyB8IElOU1RBTExfSzNTX0VYRUM9InNlcnZlciAtLXRscy1zYW4gMTI3LjAuMC4xIC0td3JpdGUta3ViZWNvbmZpZy1tb2RlIDY0NCIgc2ggLQoKZm9yIF8gaW4gJChzZXEgMSA2MCk7IGRvCiAgaWYgazNzIGt1YmVjdGwgZ2V0IG5vZGVzIDI+L2Rldi9udWxsIHwgZ3JlcCAtcSAiIFJlYWR5ICI7IHRoZW4KICAgIGJyZWFrCiAgZmkKICBzbGVlcCAyCmRvbmUKCnRvdWNoIC92YXIvbGliL2NmZC1jbG91ZC1pbml0LmRvbmUK"
+        }
+      + private_ip                          = (known after apply)
+      + public_ip                           = (known after apply)
+      + region                              = (known after apply)
+      + security_attributes                 = (known after apply)
+      + security_attributes_state           = (known after apply)
+      + shape                               = "VM.Standard.E5.Flex"
+      + state                               = (known after apply)
+      + subnet_id                           = (known after apply)
+      + system_tags                         = (known after apply)
+      + time_created                        = (known after apply)
+      + time_maintenance_reboot_due         = (known after apply)
+
+      + agent_config (known after apply)
+
+      + availability_config (known after apply)
+
+      + create_vnic_details {
+          + assign_ipv6ip          = (known after apply)
+          + assign_public_ip       = "false"
+          + defined_tags           = (known after apply)
+          + display_name           = "cfd-node-vnic"
+          + freeform_tags          = (known after apply)
+          + hostname_label         = "cfdnode"
+          + nsg_ids                = (known after apply)
+          + private_ip             = (known after apply)
+          + private_ip_id          = (known after apply)
+          + security_attributes    = (known after apply)
+          + skip_source_dest_check = (known after apply)
+          + subnet_cidr            = (known after apply)
+          + subnet_id              = (known after apply)
+          + vlan_id                = (known after apply)
+
+          + ipv6address_ipv6subnet_cidr_pair_details (known after apply)
+        }
+
+      + instance_options (known after apply)
+
+      + launch_options (known after apply)
+
+      + launch_volume_attachments (known after apply)
+
+      + licensing_configs (known after apply)
+
+      + placement_constraint_details (known after apply)
+
+      + platform_config (known after apply)
+
+      + preemptible_instance_config (known after apply)
+
+      + shape_config {
+          + baseline_ocpu_utilization     = (known after apply)
+          + gpu_description               = (known after apply)
+          + gpus                          = (known after apply)
+          + local_disk_description        = (known after apply)
+          + local_disks                   = (known after apply)
+          + local_disks_total_size_in_gbs = (known after apply)
+          + local_volume_size_in_gbs      = (known after apply)
+          + max_vnic_attachments          = (known after apply)
+          + memory_in_gbs                 = 16
+          + networking_bandwidth_in_gbps  = (known after apply)
+          + nvmes                         = (known after apply)
+          + ocpus                         = 2
+          + processor_description         = (known after apply)
+          + resource_management           = (known after apply)
+          + vcpus                         = (known after apply)
+        }
+
+      + source_details {
+          + boot_volume_size_in_gbs = "50"
+          + boot_volume_vpus_per_gb = (known after apply)
+          + source_id               = "<redacted-ocid>"
+          + source_type             = "image"
+
+          + instance_source_image_filter_details (known after apply)
+        }
+    }
+
+  # oci_core_nat_gateway.cfd will be created
+  + resource "oci_core_nat_gateway" "cfd" {
+      + block_traffic  = (known after apply)
+      + compartment_id = "<redacted-ocid>"
+      + defined_tags   = (known after apply)
+      + display_name   = "cfd-natgw"
+      + freeform_tags  = (known after apply)
+      + id             = (known after apply)
+      + nat_ip         = (known after apply)
+      + public_ip_id   = (known after apply)
+      + route_table_id = (known after apply)
+      + state          = (known after apply)
+      + time_created   = (known after apply)
+      + vcn_id         = (known after apply)
+    }
+
+  # oci_core_route_table.private will be created
+  + resource "oci_core_route_table" "private" {
+      + compartment_id = "<redacted-ocid>"
+      + defined_tags   = (known after apply)
+      + display_name   = "cfd-private-rt"
+      + freeform_tags  = (known after apply)
+      + id             = (known after apply)
+      + state          = (known after apply)
+      + time_created   = (known after apply)
+      + vcn_id         = (known after apply)
+
+      + route_rules {
+          + cidr_block        = (known after apply)
+          + description       = "Outbound package and image pulls via NAT Gateway"
+          + destination       = "0.0.0.0/0"
+          + destination_type  = "CIDR_BLOCK"
+          + network_entity_id = (known after apply)
+          + route_type        = (known after apply)
+        }
+    }
+
+  # oci_core_security_list.private will be created
+  + resource "oci_core_security_list" "private" {
+      + compartment_id = "<redacted-ocid>"
+      + defined_tags   = (known after apply)
+      + display_name   = "cfd-private-sl"
+      + freeform_tags  = (known after apply)
+      + id             = (known after apply)
+      + state          = (known after apply)
+      + time_created   = (known after apply)
+      + vcn_id         = (known after apply)
+
+      + egress_security_rules {
+          + description      = "Allow all outbound from private drill subnet"
+          + destination      = "0.0.0.0/0"
+          + destination_type = (known after apply)
+          + protocol         = "all"
+          + stateless        = false
+        }
+
+      + ingress_security_rules {
+          + description = "Allow Path MTU Discovery (ICMP type 3 code 4)"
+          + protocol    = "1"
+          + source      = "0.0.0.0/0"
+          + source_type = (known after apply)
+          + stateless   = false
+
+          + icmp_options {
+              + code = 4
+              + type = 3
+            }
+        }
+      + ingress_security_rules {
+          + description = "Allow internal VCN traffic (Bastion SSH :22, k3s :6443, NodePorts 30000-32767)"
+          + protocol    = "all"
+          + source      = "10.21.0.0/16"
+          + source_type = (known after apply)
+          + stateless   = false
+        }
+    }
+
+  # oci_core_subnet.private will be created
+  + resource "oci_core_subnet" "private" {
+      + availability_domain        = (known after apply)
+      + cidr_block                 = "10.21.1.0/24"
+      + compartment_id             = "<redacted-ocid>"
+      + defined_tags               = (known after apply)
+      + dhcp_options_id            = (known after apply)
+      + display_name               = "cfd-private-subnet"
+      + dns_label                  = "cfdpriv"
+      + freeform_tags              = (known after apply)
+      + id                         = (known after apply)
+      + ipv4cidr_blocks            = (known after apply)
+      + ipv6cidr_block             = (known after apply)
+      + ipv6cidr_blocks            = (known after apply)
+      + ipv6virtual_router_ip      = (known after apply)
+      + prohibit_internet_ingress  = true
+      + prohibit_public_ip_on_vnic = true
+      + route_table_id             = (known after apply)
+      + security_list_ids          = (known after apply)
+      + state                      = (known after apply)
+      + subnet_domain_name         = (known after apply)
+      + time_created               = (known after apply)
+      + vcn_id                     = (known after apply)
+      + virtual_router_ip          = (known after apply)
+      + virtual_router_mac         = (known after apply)
+    }
+
+  # oci_core_vcn.cfd will be created
+  + resource "oci_core_vcn" "cfd" {
+      + byoipv6cidr_blocks               = (known after apply)
+      + cidr_block                       = (known after apply)
+      + cidr_blocks                      = [
+          + "10.21.0.0/16",
+        ]
+      + compartment_id                   = "<redacted-ocid>"
+      + default_dhcp_options_id          = (known after apply)
+      + default_route_table_id           = (known after apply)
+      + default_security_list_id         = (known after apply)
+      + defined_tags                     = (known after apply)
+      + display_name                     = "cfd-vcn"
+      + dns_label                        = "cfdvcn"
+      + freeform_tags                    = (known after apply)
+      + id                               = (known after apply)
+      + ipv6cidr_blocks                  = (known after apply)
+      + ipv6private_cidr_blocks          = (known after apply)
+      + is_ipv6enabled                   = (known after apply)
+      + is_oracle_gua_allocation_enabled = (known after apply)
+      + security_attributes              = (known after apply)
+      + state                            = (known after apply)
+      + time_created                     = (known after apply)
+      + vcn_domain_name                  = (known after apply)
+
+      + byoipv6cidr_details (known after apply)
+    }
+
+  # oci_core_volume.prom will be created
+  + resource "oci_core_volume" "prom" {
+      + auto_tuned_vpus_per_gb     = (known after apply)
+      + availability_domain        = "lwiN:UK-LONDON-1-AD-2"
+      + backup_policy_id           = (known after apply)
+      + cluster_placement_group_id = (known after apply)
+      + compartment_id             = "<redacted-ocid>"
+      + defined_tags               = (known after apply)
+      + display_name               = "cfd-prom-vol"
+      + freeform_tags              = (known after apply)
+      + id                         = (known after apply)
+      + is_auto_tune_enabled       = (known after apply)
+      + is_hydrated                = (known after apply)
+      + is_reservations_enabled    = (known after apply)
+      + kms_key_id                 = (known after apply)
+      + size_in_gbs                = "50"
+      + size_in_mbs                = (known after apply)
+      + state                      = (known after apply)
+      + system_tags                = (known after apply)
+      + time_created               = (known after apply)
+      + volume_backup_id           = (known after apply)
+      + volume_group_id            = (known after apply)
+      + vpus_per_gb                = "10"
+      + xrc_kms_key_id             = (known after apply)
+
+      + autotune_policies (known after apply)
+
+      + block_volume_replicas (known after apply)
+
+      + source_details (known after apply)
+    }
+
+  # oci_core_volume_attachment.prom will be created
+  + resource "oci_core_volume_attachment" "prom" {
+      + attachment_type                     = "paravirtualized"
+      + availability_domain                 = (known after apply)
+      + chap_secret                         = (known after apply)
+      + chap_username                       = (known after apply)
+      + compartment_id                      = (known after apply)
+      + device                              = "/dev/oracleoci/oraclevdb"
+      + display_name                        = (known after apply)
+      + encryption_in_transit_type          = (known after apply)
+      + id                                  = (known after apply)
+      + instance_id                         = (known after apply)
+      + ipv4                                = (known after apply)
+      + ipv6                                = (known after apply)
+      + iqn                                 = (known after apply)
+      + is_agent_auto_iscsi_login_enabled   = (known after apply)
+      + is_encryption_in_transit_enabled    = (known after apply)
+      + is_multipath                        = (known after apply)
+      + is_pv_encryption_in_transit_enabled = (known after apply)
+      + is_read_only                        = (known after apply)
+      + is_shareable                        = (known after apply)
+      + is_volume_created_during_launch     = (known after apply)
+      + iscsi_login_state                   = (known after apply)
+      + multipath_devices                   = (known after apply)
+      + port                                = (known after apply)
+      + state                               = (known after apply)
+      + time_created                        = (known after apply)
+      + use_chap                            = (known after apply)
+      + volume_id                           = (known after apply)
+    }
+
+Plan: 9 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + availability_domain = "lwiN:UK-LONDON-1-AD-2"
+  + bastion_id          = (known after apply)
+  + node_instance_id    = (known after apply)
+  + node_private_ip     = (known after apply)
+  + node_shape          = "VM.Standard.E5.Flex"
+  + private_subnet_id   = (known after apply)
+  + prom_volume_id      = (known after apply)
+  + region              = "uk-london-1"
+  + vcn_id              = (known after apply)
+oci_core_volume.prom: Creating...
+oci_core_vcn.cfd: Creating...
+oci_core_vcn.cfd: Creation complete after 1s [id=<redacted-ocid>]
+oci_core_nat_gateway.cfd: Creating...
+oci_core_security_list.private: Creating...
+oci_core_security_list.private: Creation complete after 0s [id=<redacted-ocid>]
+oci_core_nat_gateway.cfd: Creation complete after 1s [id=<redacted-ocid>]
+oci_core_route_table.private: Creating...
+oci_core_route_table.private: Creation complete after 1s [id=<redacted-ocid>]
+oci_core_subnet.private: Creating...
+oci_core_subnet.private: Creation complete after 2s [id=<redacted-ocid>]
+oci_bastion_bastion.cfd: Creating...
+oci_core_instance.node: Creating...
+oci_core_volume.prom: Still creating... [00m10s elapsed]
+oci_core_volume.prom: Creation complete after 14s [id=<redacted-ocid>]
+oci_bastion_bastion.cfd: Still creating... [00m10s elapsed]
+oci_core_instance.node: Still creating... [00m10s elapsed]
+oci_bastion_bastion.cfd: Still creating... [00m20s elapsed]
+oci_core_instance.node: Still creating... [00m20s elapsed]
+oci_bastion_bastion.cfd: Still creating... [00m30s elapsed]
+oci_core_instance.node: Still creating... [00m30s elapsed]
+oci_bastion_bastion.cfd: Still creating... [00m40s elapsed]
+oci_core_instance.node: Still creating... [00m40s elapsed]
+oci_bastion_bastion.cfd: Still creating... [00m50s elapsed]
+oci_core_instance.node: Still creating... [00m50s elapsed]
+oci_core_instance.node: Creation complete after 57s [id=<redacted-ocid>]
+oci_core_volume_attachment.prom: Creating...
+oci_bastion_bastion.cfd: Still creating... [01m00s elapsed]
+oci_core_volume_attachment.prom: Still creating... [00m10s elapsed]
+oci_bastion_bastion.cfd: Still creating... [01m10s elapsed]
+oci_core_volume_attachment.prom: Creation complete after 15s [id=<redacted-ocid>]
+oci_bastion_bastion.cfd: Creation complete after 1m13s [id=<redacted-ocid>]
+
+Apply complete! Resources: 9 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+availability_domain = "lwiN:UK-LONDON-1-AD-2"
+bastion_id = "<redacted-ocid>"
+node_instance_id = "<redacted-ocid>"
+node_private_ip = "10.21.1.220"
+node_shape = "VM.Standard.E5.Flex"
+private_subnet_id = "<redacted-ocid>"
+prom_volume_id = "<redacted-ocid>"
+region = "uk-london-1"
+vcn_id = "<redacted-ocid>"

@@ -1,0 +1,55 @@
+name: terraform-plan
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/plan.yml"
+  workflow_dispatch:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.2"
+
+      - name: Configure OCI & backend
+        run: |
+          mkdir -p ~/.oci ~/.ssh
+          printf '%s\n' "${{ secrets.OCI_API_PRIVATE_KEY }}" > ~/.oci/oci_api_key.pem
+          chmod 600 ~/.oci/oci_api_key.pem
+          cat > ~/.oci/config <<EOF
+          [DEFAULT]
+          user=${{ secrets.OCI_USER_OCID }}
+          fingerprint=${{ secrets.OCI_FINGERPRINT }}
+          tenancy=${{ secrets.OCI_TENANCY_OCID }}
+          region=${{ secrets.OCI_REGION }}
+          key_file=$HOME/.oci/oci_api_key.pem
+          EOF
+          chmod 600 ~/.oci/config
+          printf '%s\n' "${{ secrets.CFD_BASTION_SSH_PUBLIC_KEY }}" > ~/.ssh/cfd_bastion.pub
+          cat > infra/backend.hcl <<EOF
+          endpoints = {
+            s3 = "https://${{ secrets.OCI_OS_NAMESPACE }}.compat.objectstorage.${{ secrets.OCI_REGION }}.oraclecloud.com"
+          }
+          EOF
+          cat > infra/terraform.tfvars <<EOF
+          oci_profile         = "DEFAULT"
+          compartment_ocid    = "${{ secrets.OCI_TENANCY_OCID }}"
+          region              = "${{ secrets.OCI_REGION }}"
+          availability_domain = "${{ secrets.OCI_AVAILABILITY_DOMAIN }}"
+          ssh_public_key_path = "~/.ssh/cfd_bastion.pub"
+          EOF
+
+      - name: Terraform Init & Plan
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.OCI_S3_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.OCI_S3_SECRET_KEY }}
+        run: |
+          terraform -chdir=infra init -backend-config=backend.hcl -no-color
+          terraform -chdir=infra validate -no-color
+          terraform -chdir=infra plan -no-color

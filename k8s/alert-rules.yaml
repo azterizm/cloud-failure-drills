@@ -1,0 +1,33 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: answer-check-alerts
+  namespace: drills
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: answer-check.drill
+      interval: 15s
+      rules:
+        - alert: AnswerCheckPodRestarted
+          expr: max(kube_pod_container_status_restarts_total{namespace="drills",container="answer-check"}) > 0
+          for: 0s
+          labels:
+            severity: critical
+          annotations:
+            summary: "answer-check container restarted (OOMKill or crash)"
+        - alert: AnswerCheckPodNotReady
+          expr: min(kube_pod_status_ready{namespace="drills",condition="true",pod=~"answer-check-.*"}) == 0
+          for: 0s
+          labels:
+            severity: critical
+          annotations:
+            summary: "answer-check pod is not Ready"
+        - alert: AnswerCheckHigh5xxRate
+          expr: sum(rate(traefik_service_requests_total{service=~"drills-answer-check.*",code=~"5.."}[1m])) > 0
+          for: 0s
+          labels:
+            severity: critical
+          annotations:
+            summary: "5xx responses detected on answer-check service"

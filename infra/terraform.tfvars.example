@@ -1,0 +1,11 @@
+oci_profile         = "DEFAULT"
+compartment_ocid    = "<compartment_ocid>"
+region              = "uk-london-1"
+availability_domain = "lwiN:UK-LONDON-1-AD-2"
+node_shape          = "VM.Standard.E5.Flex"
+node_ocpus          = 2
+node_memory_gb      = 16
+boot_volume_gb      = 50
+prom_volume_gb      = 50
+deadman_minutes     = 90
+ssh_public_key_path = "~/.ssh/cfd_bastion.pub"

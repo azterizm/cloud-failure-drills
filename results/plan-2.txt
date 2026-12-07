@@ -1,0 +1,16 @@
+data.oci_core_images.ubuntu: Reading...
+oci_core_vcn.cfd: Refreshing state... [id=<redacted-ocid>]
+oci_core_volume.prom: Refreshing state... [id=<redacted-ocid>]
+data.oci_core_images.ubuntu: Read complete after 1s [id=CoreImagesDataSource-2875760487]
+oci_core_nat_gateway.cfd: Refreshing state... [id=<redacted-ocid>]
+oci_core_security_list.private: Refreshing state... [id=<redacted-ocid>]
+oci_core_route_table.private: Refreshing state... [id=<redacted-ocid>]
+oci_core_subnet.private: Refreshing state... [id=<redacted-ocid>]
+oci_bastion_bastion.cfd: Refreshing state... [id=<redacted-ocid>]
+oci_core_instance.node: Refreshing state... [id=<redacted-ocid>]
+oci_core_volume_attachment.prom: Refreshing state... [id=<redacted-ocid>]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

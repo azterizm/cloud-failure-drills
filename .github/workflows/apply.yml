@@ -1,0 +1,104 @@
+name: apply
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.2"
+
+      - name: Install OCI CLI and kubectl
+        run: |
+          python3 -m pip install --quiet oci-cli
+          KVER="$(curl -fsSL https://dl.k8s.io/release/stable.txt)"
+          curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KVER}/bin/linux/amd64/kubectl"
+          chmod +x /usr/local/bin/kubectl
+
+      - name: Configure OCI, SSH, and Terraform backend
+        run: |
+          mkdir -p ~/.oci ~/.ssh ~/.kube
+          printf '%s\n' "${{ secrets.OCI_API_PRIVATE_KEY }}" > ~/.oci/oci_api_key.pem
+          chmod 600 ~/.oci/oci_api_key.pem
+          cat > ~/.oci/config <<EOF
+          [DEFAULT]
+          user=${{ secrets.OCI_USER_OCID }}
+          fingerprint=${{ secrets.OCI_FINGERPRINT }}
+          tenancy=${{ secrets.OCI_TENANCY_OCID }}
+          region=${{ secrets.OCI_REGION }}
+          key_file=$HOME/.oci/oci_api_key.pem
+          EOF
+          chmod 600 ~/.oci/config
+          printf '%s\n' "${{ secrets.CFD_BASTION_SSH_PRIVATE_KEY }}" > ~/.ssh/cfd_bastion
+          printf '%s\n' "${{ secrets.CFD_BASTION_SSH_PUBLIC_KEY }}" > ~/.ssh/cfd_bastion.pub
+          chmod 600 ~/.ssh/cfd_bastion
+          cat > infra/backend.hcl <<EOF
+          endpoints = {
+            s3 = "https://${{ secrets.OCI_OS_NAMESPACE }}.compat.objectstorage.${{ secrets.OCI_REGION }}.oraclecloud.com"
+          }
+          EOF
+          cat > infra/terraform.tfvars <<EOF
+          oci_profile         = "DEFAULT"
+          compartment_ocid    = "${{ secrets.OCI_TENANCY_OCID }}"
+          region              = "${{ secrets.OCI_REGION }}"
+          availability_domain = "${{ secrets.OCI_AVAILABILITY_DOMAIN }}"
+          ssh_public_key_path = "~/.ssh/cfd_bastion.pub"
+          EOF
+
+      - name: Terraform Apply
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.OCI_S3_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.OCI_S3_SECRET_KEY }}
+        run: |
+          terraform -chdir=infra init -backend-config=backend.hcl -no-color
+          terraform -chdir=infra apply -auto-approve -no-color
+
+      - name: Deploy manifests over ephemeral OCI Bastion tunnel
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.OCI_S3_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.OCI_S3_SECRET_KEY }}
+        run: |
+          REGION="$(terraform -chdir=infra output -raw region)"
+          BASTION_ID="$(terraform -chdir=infra output -raw bastion_id)"
+          NODE_IP="$(terraform -chdir=infra output -raw node_private_ip)"
+
+          TUNNEL_22_PID=""
+          TUNNEL_6443_PID=""
+          cleanup() {
+            set +e
+            [[ -n "$TUNNEL_6443_PID" ]] && kill "$TUNNEL_6443_PID" 2>/dev/null || true
+            [[ -n "$TUNNEL_22_PID" ]] && kill "$TUNNEL_22_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          source scripts/bastion-lib.sh
+          export SSH_KEY_PATH="$HOME/.ssh/cfd_bastion"
+
+          SID_22="$(create_bastion_session "$BASTION_ID" "gha-ssh-${GITHUB_RUN_ID}" "$NODE_IP" 22 "$HOME/.ssh/cfd_bastion.pub")"
+          start_bastion_forward 22022 "$NODE_IP" 22 "$SID_22" "$REGION" "$HOME/.ssh/cfd_bastion" TUNNEL_22_PID
+
+          for _ in $(seq 1 30); do
+            if ssh -i "$HOME/.ssh/cfd_bastion" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22022 ubuntu@127.0.0.1 "test -f /var/lib/cfd-cloud-init.done" 2>/dev/null; then
+              break
+            fi
+            sleep 5
+          done
+
+          ssh -i "$HOME/.ssh/cfd_bastion" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22022 ubuntu@127.0.0.1 "cat /etc/rancher/k3s/k3s.yaml" > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+          SID_6443="$(create_bastion_session "$BASTION_ID" "gha-k8s-${GITHUB_RUN_ID}" "$NODE_IP" 6443 "$HOME/.ssh/cfd_bastion.pub")"
+          start_bastion_forward 6443 "$NODE_IP" 6443 "$SID_6443" "$REGION" "$HOME/.ssh/cfd_bastion" TUNNEL_6443_PID
+
+          kubectl get nodes -o wide
+          kubectl apply -f k8s/namespace.yaml -f k8s/deployment.yaml -f k8s/service.yaml -f k8s/ingress.yaml
+          kubectl -n drills rollout status deploy/answer-check --timeout=120s
+          kubectl -n drills get pods -o wide

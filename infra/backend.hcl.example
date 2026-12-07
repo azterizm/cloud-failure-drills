@@ -1,0 +1,3 @@
+endpoints = {
+  s3 = "https://<object-storage-namespace>.compat.objectstorage.uk-london-1.oraclecloud.com"
+}

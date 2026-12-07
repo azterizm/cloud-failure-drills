@@ -1,0 +1,363 @@
+=== Step 1: Detaching any live volume attachments on cfd-node ===
+Detaching volume attachment...
+Action completed. Waiting until the work request has entered state: ('SUCCEEDED',)
+=== Step 2: Running terraform destroy -auto-approve ===
+data.oci_core_images.ubuntu: Reading...
+oci_core_vcn.cfd: Refreshing state... [id=<redacted-ocid>]
+oci_core_volume.prom: Refreshing state... [id=<redacted-ocid>]
+oci_core_nat_gateway.cfd: Refreshing state... [id=<redacted-ocid>]
+oci_core_security_list.private: Refreshing state... [id=<redacted-ocid>]
+data.oci_core_images.ubuntu: Read complete after 1s [id=CoreImagesDataSource-2875760487]
+oci_core_route_table.private: Refreshing state... [id=<redacted-ocid>]
+oci_core_subnet.private: Refreshing state... [id=<redacted-ocid>]
+oci_bastion_bastion.cfd: Refreshing state... [id=<redacted-ocid>]
+oci_core_instance.node: Refreshing state... [id=<redacted-ocid>]
+oci_core_volume_attachment.prom: Refreshing state... [id=<redacted-ocid>]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # oci_bastion_bastion.cfd will be destroyed
+  - resource "oci_bastion_bastion" "cfd" {
+      - bastion_type                  = "STANDARD" -> null
+      - client_cidr_block_allow_list  = [
+          - "0.0.0.0/0",
+        ] -> null
+      - compartment_id                = "<redacted-ocid>" -> null
+      - defined_tags                  = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:13.461Z"
+        } -> null
+      - dns_proxy_status              = "DISABLED" -> null
+      - freeform_tags                 = {} -> null
+      - id                            = "<redacted-ocid>" -> null
+      - max_session_ttl_in_seconds    = 10800 -> null
+      - max_sessions_allowed          = 20 -> null
+      - name                          = "cfdbastion" -> null
+      - private_endpoint_ip_address   = "10.21.1.47" -> null
+      - security_attributes           = {} -> null
+      - state                         = "ACTIVE" -> null
+      - static_jump_host_ip_addresses = [] -> null
+      - system_tags                   = {} -> null
+      - target_subnet_id              = "<redacted-ocid>" -> null
+      - target_vcn_id                 = "<redacted-ocid>" -> null
+      - time_created                  = "2026-12-07 03:47:14.403 +0000 UTC" -> null
+      - time_updated                  = "2026-12-07 03:47:54.151 +0000 UTC" -> null
+    }
+
+  # oci_core_instance.node will be destroyed
+  - resource "oci_core_instance" "node" {
+      - availability_domain         = "lwiN:UK-LONDON-1-AD-2" -> null
+      - boot_volume_id              = "<redacted-ocid>" -> null
+      - compartment_id              = "<redacted-ocid>" -> null
+      - defined_tags                = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:13.389Z"
+        } -> null
+      - display_name                = "cfd-node" -> null
+      - extended_metadata           = {} -> null
+      - fault_domain                = "FAULT-DOMAIN-3" -> null
+      - freeform_tags               = {} -> null
+      - hostname_label              = "cfdnode" -> null
+      - id                          = "<redacted-ocid>" -> null
+      - image                       = "<redacted-ocid>" -> null
+      - is_cross_numa_node          = false -> null
+      - launch_mode                 = "PARAVIRTUALIZED" -> null
+      - metadata                    = {
+          - "ssh_authorized_keys" = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDE+rXvCWUOqUtqwydBmwYskF58jSP5POOTlHoya6LNw4cfSzb2y0hafwCbQrSAaJPEEmEx7qVHVg+WFE/lQOveh72XTXiV7angX0y8V1G3LguQ3SYVcyY2wkEYOqHfpkXGKnHqcyfGckYAqrV4GobmTracNgwCwemLzNrtBFcDeo4rbchrD3fdPZ+olxRbKqBevoiePAEAWuyMLsw4ejb+isyHEfcWGNBAS/5u20wL6r66AE2cqrqvupYAqNlPZTwHaJw/ubKkUvUQAsZPDrcI9dLoharL/sxBnv3+GC0A6ocnDofv1YST6Gc+bG5+TBGelgp83+szb7XaHvs0QYLEeRXjKJYgX2xwcxwGl5DM+5+abLwLM8v91yqDzOdzrbxrB9S9Nwovc7xous+Noh3gg4rBx6Xeww33rOpclMteqTzLbccL9d30jpapLN72Lr6LEGhAMnrgPHkdiLB9HVyWv+hxPC+G7+aoaszhwc6LCKvEkpI8EOZeB8jrKBgDx0zdvZohdcq7rpm2EFMgh3xKga4cEr5TDfnbJHtNh7eK5dOtI/2RmJ2MTp9Vl1R6mSqfeXkHKLhPJnEG6XIgNtxYGjoi8Q+cnADRcAXY6zH+KqlfAw0Mo71euoBoKgyswvBQU2HI0knvwjLO7uf+mcxV7MHOW1d7DpK5Hs8uM7Z9mQ== cfd-bastion"
+          - "user_data"           = "IyEvdXNyL2Jpbi9lbnYgYmFzaApzZXQgLWV1eG8gcGlwZWZhaWwKCiMgRGVhZC1tYW4ncyBzd2l0Y2g6IGF1dG8tcG93ZXJvZmYgVk0gYWZ0ZXIgZGVhZG1hbl9taW51dGVzIHRvIGNhcCB0cmlhbCBjcmVkaXQgYnVybi4Kc3lzdGVtZC1ydW4gLS11bml0PWNmZC1kZWFkbWFuLXBvd2Vyb2ZmIC0tb24tYWN0aXZlPTkwbSAvc2Jpbi9wb3dlcm9mZgoKIyBPQ0kgVWJ1bnR1IGltYWdlcyBibG9jayBub24tMjIgaW5ncmVzcyBpbiBpcHRhYmxlcyBieSBkZWZhdWx0OyBhbGxvdyBpbnRlcm5hbCBWQ04gQ0lEUiBwZXJzaXN0ZW50bHkuCmNhdCA+L2V0Yy9zeXN0ZW1kL3N5c3RlbS9jZmQtdmNuLWZpcmV3YWxsLnNlcnZpY2UgPDwnRU9GJwpbVW5pdF0KRGVzY3JpcHRpb249QWxsb3cgaW50ZXJuYWwgVkNOIGluZ3Jlc3MgZm9yIGszcyBhbmQgQmFzdGlvbiBwb3J0LWZvcndhcmRpbmcKQWZ0ZXI9bmV0d29yay50YXJnZXQgbmV0ZmlsdGVyLXBlcnNpc3RlbnQuc2VydmljZQoKW1NlcnZpY2VdClR5cGU9b25lc2hvdApFeGVjU3RhcnQ9L2Jpbi9zaCAtYyAnaXB0YWJsZXMgLUMgSU5QVVQgLXMgMTAuMjEuMC4wLzE2IC1qIEFDQ0VQVCB8fCBpcHRhYmxlcyAtSSBJTlBVVCAxIC1zIDEwLjIxLjAuMC8xNiAtaiBBQ0NFUFQnClJlbWFpbkFmdGVyRXhpdD15ZXMKCltJbnN0YWxsXQpXYW50ZWRCeT1tdWx0aS11c2VyLnRhcmdldApFT0YKc3lzdGVtY3RsIGRhZW1vbi1yZWxvYWQKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBjZmQtdmNuLWZpcmV3YWxsLnNlcnZpY2UKCiMgV2FpdCBmb3IgdGhlIHBhcmF2aXJ0dWFsaXplZCA1MCBHQiBibG9jayB2b2x1bWUgYW5kIG1vdW50IGF0IGszcyBsb2NhbC1wYXRoIHN0b3JhZ2UuCkRFVj0iIgpmb3IgXyBpbiAkKHNlcSAxIDkwKTsgZG8KICBpZiBbWyAtYiAvZGV2L29yYWNsZW9jaS9vcmFjbGV2ZGIgXV07IHRoZW4KICAgIERFVj0iL2Rldi9vcmFjbGVvY2kvb3JhY2xldmRiIgogICAgYnJlYWsKICBlbGlmIFtbIC1iIC9kZXYvc2RiIF1dOyB0aGVuCiAgICBERVY9Ii9kZXYvc2RiIgogICAgYnJlYWsKICBmaQogIHNsZWVwIDIKZG9uZQppZiBbWyAtbiAiJERFViIgXV07IHRoZW4KICBpZiAhIGJsa2lkICIkREVWIiA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIG1rZnMuZXh0NCAtRiAtTCBjZmQtcHJvbSAiJERFViIKICBmaQogIG1rZGlyIC1wIC92YXIvbGliL3JhbmNoZXIvazNzL3N0b3JhZ2UKICBpZiAhIGdyZXAgLXEgJy92YXIvbGliL3JhbmNoZXIvazNzL3N0b3JhZ2UnIC9ldGMvZnN0YWI7IHRoZW4KICAgIGVjaG8gIkxBQkVMPWNmZC1wcm9tIC92YXIvbGliL3JhbmNoZXIvazNzL3N0b3JhZ2UgZXh0NCBkZWZhdWx0cyxub2ZhaWwgMCAyIiA+PiAvZXRjL2ZzdGFiCiAgZmkKICBtb3VudCAvdmFyL2xpYi9yYW5jaGVyL2szcy9zdG9yYWdlCmZpCgojIFByZS1jb25maWd1cmUgazNzIFRyYWVmaWsgd2l0aCBzdGF0aWMgTm9kZVBvcnQgMzAwODAgYW5kIFByb21ldGhldXMgbWV0cmljcyBvbiA6OTEwMC4KbWtkaXIgLXAgL3Zhci9saWIvcmFuY2hlci9rM3Mvc2VydmVyL21hbmlmZXN0cwpjYXQgPi92YXIvbGliL3JhbmNoZXIvazNzL3NlcnZlci9tYW5pZmVzdHMvdHJhZWZpay1jb25maWcueWFtbCA8PCdFT0YnCmFwaVZlcnNpb246IGhlbG0uY2F0dGxlLmlvL3YxCmtpbmQ6IEhlbG1DaGFydENvbmZpZwptZXRhZGF0YToKICBuYW1lOiB0cmFlZmlrCiAgbmFtZXNwYWNlOiBrdWJlLXN5c3RlbQpzcGVjOgogIHZhbHVlc0NvbnRlbnQ6IHwtCiAgICBwb3J0czoKICAgICAgd2ViOgogICAgICAgIG5vZGVQb3J0OiAzMDA4MAogICAgbWV0cmljczoKICAgICAgcHJvbWV0aGV1czoKICAgICAgICBlbnRyeVBvaW50OiBtZXRyaWNzCiAgICAgICAgYWRkSW50ZXJuYWxzTGFiZWxzOiB0cnVlCiAgICAgICAgYWRkU2VydmljZXNMYWJlbHM6IHRydWUKRU9GCgpleHBvcnQgREVCSUFOX0ZST05URU5EPW5vbmludGVyYWN0aXZlCmFwdC1nZXQgdXBkYXRlCmFwdC1nZXQgaW5zdGFsbCAteSBjdXJsIGpxCgpjdXJsIC1zZkwgaHR0cHM6Ly9nZXQuazNzLmlvIHwgSU5TVEFMTF9LM1NfRVhFQz0ic2VydmVyIC0tdGxzLXNhbiAxMjcuMC4wLjEgLS13cml0ZS1rdWJlY29uZmlnLW1vZGUgNjQ0IiBzaCAtCgpmb3IgXyBpbiAkKHNlcSAxIDYwKTsgZG8KICBpZiBrM3Mga3ViZWN0bCBnZXQgbm9kZXMgMj4vZGV2L251bGwgfCBncmVwIC1xICIgUmVhZHkgIjsgdGhlbgogICAgYnJlYWsKICBmaQogIHNsZWVwIDIKZG9uZQoKdG91Y2ggL3Zhci9saWIvY2ZkLWNsb3VkLWluaXQuZG9uZQo="
+        } -> null
+      - private_ip                  = "10.21.1.149" -> null
+      - region                      = "uk-london-1" -> null
+      - security_attributes         = {} -> null
+      - security_attributes_state   = "STABLE" -> null
+      - shape                       = "VM.Standard.E5.Flex" -> null
+      - state                       = "RUNNING" -> null
+      - subnet_id                   = "<redacted-ocid>" -> null
+      - system_tags                 = {} -> null
+      - time_created                = "2026-12-07 03:47:13.746 +0000 UTC" -> null
+        # (2 unchanged attributes hidden)
+
+      - agent_config {
+          - are_all_plugins_disabled = false -> null
+          - is_management_disabled   = false -> null
+          - is_monitoring_disabled   = false -> null
+        }
+
+      - availability_config {
+          - is_live_migration_preferred = false -> null
+          - recovery_action             = "RESTORE_INSTANCE" -> null
+        }
+
+      - create_vnic_details {
+          - assign_ipv6ip             = false -> null
+          - assign_private_dns_record = false -> null
+          - assign_public_ip          = "false" -> null
+          - defined_tags              = {
+              - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+              - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:13.514Z"
+            } -> null
+          - display_name              = "cfd-node-vnic" -> null
+          - freeform_tags             = {} -> null
+          - hostname_label            = "cfdnode" -> null
+          - nsg_ids                   = [] -> null
+          - private_ip                = "10.21.1.149" -> null
+          - security_attributes       = {} -> null
+          - skip_source_dest_check    = false -> null
+          - subnet_id                 = "<redacted-ocid>" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - instance_options {
+          - are_legacy_imds_endpoints_disabled = false -> null
+        }
+
+      - launch_options {
+          - boot_volume_type                    = "PARAVIRTUALIZED" -> null
+          - firmware                            = "UEFI_64" -> null
+          - is_consistent_volume_naming_enabled = true -> null
+          - is_encryption_in_transit_enabled    = false -> null
+          - is_pv_encryption_in_transit_enabled = false -> null
+          - network_type                        = "PARAVIRTUALIZED" -> null
+          - remote_data_volume_type             = "PARAVIRTUALIZED" -> null
+        }
+
+      - shape_config {
+          - gpus                          = 0 -> null
+          - local_disks                   = 0 -> null
+          - local_disks_total_size_in_gbs = 0 -> null
+          - local_volume_size_in_gbs      = 0 -> null
+          - max_vnic_attachments          = 2 -> null
+          - memory_in_gbs                 = 16 -> null
+          - networking_bandwidth_in_gbps  = 2 -> null
+          - nvmes                         = 0 -> null
+          - ocpus                         = 2 -> null
+          - processor_description         = "2.3 GHz AMD EPYC™ 9J14 (Genoa)" -> null
+          - vcpus                         = 4 -> null
+            # (4 unchanged attributes hidden)
+        }
+
+      - source_details {
+          - boot_volume_size_in_gbs         = "50" -> null
+          - boot_volume_vpus_per_gb         = "10" -> null
+          - is_preserve_boot_volume_enabled = false -> null
+          - source_id                       = "<redacted-ocid>" -> null
+          - source_type                     = "image" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # oci_core_nat_gateway.cfd will be destroyed
+  - resource "oci_core_nat_gateway" "cfd" {
+      - block_traffic  = false -> null
+      - compartment_id = "<redacted-ocid>" -> null
+      - defined_tags   = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:07.978Z"
+        } -> null
+      - display_name   = "cfd-natgw" -> null
+      - freeform_tags  = {} -> null
+      - id             = "<redacted-ocid>" -> null
+      - nat_ip         = "144.21.49.125" -> null
+      - public_ip_id   = "<redacted-ocid>" -> null
+      - state          = "AVAILABLE" -> null
+      - time_created   = "2026-12-07 03:47:08.165 +0000 UTC" -> null
+      - vcn_id         = "<redacted-ocid>" -> null
+    }
+
+  # oci_core_route_table.private will be destroyed
+  - resource "oci_core_route_table" "private" {
+      - compartment_id = "<redacted-ocid>" -> null
+      - defined_tags   = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:09.736Z"
+        } -> null
+      - display_name   = "cfd-private-rt" -> null
+      - freeform_tags  = {} -> null
+      - id             = "<redacted-ocid>" -> null
+      - state          = "AVAILABLE" -> null
+      - time_created   = "2026-12-07 03:47:09.753 +0000 UTC" -> null
+      - vcn_id         = "<redacted-ocid>" -> null
+
+      - route_rules {
+          - description       = "Outbound package and image pulls via NAT Gateway" -> null
+          - destination       = "0.0.0.0/0" -> null
+          - destination_type  = "CIDR_BLOCK" -> null
+          - network_entity_id = "<redacted-ocid>" -> null
+          - route_type        = "STATIC" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # oci_core_security_list.private will be destroyed
+  - resource "oci_core_security_list" "private" {
+      - compartment_id = "<redacted-ocid>" -> null
+      - defined_tags   = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:07.983Z"
+        } -> null
+      - display_name   = "cfd-private-sl" -> null
+      - freeform_tags  = {} -> null
+      - id             = "<redacted-ocid>" -> null
+      - state          = "AVAILABLE" -> null
+      - time_created   = "2026-12-07 03:47:08.014 +0000 UTC" -> null
+      - vcn_id         = "<redacted-ocid>" -> null
+
+      - egress_security_rules {
+          - description      = "Allow all outbound from private drill subnet" -> null
+          - destination      = "0.0.0.0/0" -> null
+          - destination_type = "CIDR_BLOCK" -> null
+          - protocol         = "all" -> null
+          - stateless        = false -> null
+        }
+
+      - ingress_security_rules {
+          - description = "Allow Path MTU Discovery (ICMP type 3 code 4)" -> null
+          - protocol    = "1" -> null
+          - source      = "0.0.0.0/0" -> null
+          - source_type = "CIDR_BLOCK" -> null
+          - stateless   = false -> null
+
+          - icmp_options {
+              - code = 4 -> null
+              - type = 3 -> null
+            }
+        }
+      - ingress_security_rules {
+          - description = "Allow internal VCN traffic (Bastion SSH :22, k3s :6443, NodePorts 30000-32767)" -> null
+          - protocol    = "all" -> null
+          - source      = "10.21.0.0/16" -> null
+          - source_type = "CIDR_BLOCK" -> null
+          - stateless   = false -> null
+        }
+    }
+
+  # oci_core_subnet.private will be destroyed
+  - resource "oci_core_subnet" "private" {
+      - cidr_block                 = "10.21.1.0/24" -> null
+      - compartment_id             = "<redacted-ocid>" -> null
+      - defined_tags               = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:10.353Z"
+        } -> null
+      - dhcp_options_id            = "<redacted-ocid>" -> null
+      - display_name               = "cfd-private-subnet" -> null
+      - dns_label                  = "cfdpriv" -> null
+      - freeform_tags              = {} -> null
+      - id                         = "<redacted-ocid>" -> null
+      - ipv4cidr_blocks            = [
+          - "10.21.1.0/24",
+        ] -> null
+      - ipv6cidr_blocks            = [] -> null
+      - prohibit_internet_ingress  = true -> null
+      - prohibit_public_ip_on_vnic = true -> null
+      - route_table_id             = "<redacted-ocid>" -> null
+      - security_list_ids          = [
+          - "<redacted-ocid>",
+        ] -> null
+      - state                      = "AVAILABLE" -> null
+      - subnet_domain_name         = "cfdpriv.cfdvcn.oraclevcn.com" -> null
+      - time_created               = "2026-12-07 03:47:10.378 +0000 UTC" -> null
+      - vcn_id                     = "<redacted-ocid>" -> null
+      - virtual_router_ip          = "10.21.1.1" -> null
+      - virtual_router_mac         = "00:00:17:6D:38:DB" -> null
+    }
+
+  # oci_core_vcn.cfd will be destroyed
+  - resource "oci_core_vcn" "cfd" {
+      - byoipv6cidr_blocks       = [] -> null
+      - cidr_block               = "10.21.0.0/16" -> null
+      - cidr_blocks              = [
+          - "10.21.0.0/16",
+        ] -> null
+      - compartment_id           = "<redacted-ocid>" -> null
+      - default_dhcp_options_id  = "<redacted-ocid>" -> null
+      - default_route_table_id   = "<redacted-ocid>" -> null
+      - default_security_list_id = "<redacted-ocid>" -> null
+      - defined_tags             = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:07.287Z"
+        } -> null
+      - display_name             = "cfd-vcn" -> null
+      - dns_label                = "cfdvcn" -> null
+      - freeform_tags            = {} -> null
+      - id                       = "<redacted-ocid>" -> null
+      - ipv6cidr_blocks          = [] -> null
+      - ipv6private_cidr_blocks  = [] -> null
+      - is_ipv6enabled           = false -> null
+      - security_attributes      = {} -> null
+      - state                    = "AVAILABLE" -> null
+      - time_created             = "2026-12-07 03:47:07.368 +0000 UTC" -> null
+      - vcn_domain_name          = "cfdvcn.oraclevcn.com" -> null
+    }
+
+  # oci_core_volume.prom will be destroyed
+  - resource "oci_core_volume" "prom" {
+      - availability_domain     = "lwiN:UK-LONDON-1-AD-2" -> null
+      - compartment_id          = "<redacted-ocid>" -> null
+      - defined_tags            = {
+          - "Oracle-Tags.CreatedBy" = "default/abdielprime@gmail.com"
+          - "Oracle-Tags.CreatedOn" = "2026-12-07T03:47:07.504Z"
+        } -> null
+      - display_name            = "cfd-prom-vol" -> null
+      - freeform_tags           = {} -> null
+      - id                      = "<redacted-ocid>" -> null
+      - is_auto_tune_enabled    = false -> null
+      - is_hydrated             = true -> null
+      - is_reservations_enabled = false -> null
+      - size_in_gbs             = "50" -> null
+      - size_in_mbs             = "51200" -> null
+      - state                   = "AVAILABLE" -> null
+      - system_tags             = {} -> null
+      - time_created            = "2026-12-07 03:47:07.511 +0000 UTC" -> null
+      - vpus_per_gb             = "10" -> null
+    }
+
+Plan: 0 to add, 0 to change, 8 to destroy.
+
+Changes to Outputs:
+  - availability_domain = "lwiN:UK-LONDON-1-AD-2" -> null
+  - bastion_id          = "<redacted-ocid>" -> null
+  - node_instance_id    = "<redacted-ocid>" -> null
+  - node_private_ip     = "10.21.1.149" -> null
+  - node_shape          = "VM.Standard.E5.Flex" -> null
+  - private_subnet_id   = "<redacted-ocid>" -> null
+  - prom_volume_id      = "<redacted-ocid>" -> null
+  - region              = "uk-london-1" -> null
+  - vcn_id              = "<redacted-ocid>" -> null
+oci_bastion_bastion.cfd: Destroying... [id=<redacted-ocid>]
+oci_core_volume.prom: Destroying... [id=<redacted-ocid>]
+oci_core_instance.node: Destroying... [id=<redacted-ocid>]
+oci_core_volume.prom: Destruction complete after 4s
+oci_core_instance.node: Still destroying... [id=<redacted-ocid>, 00m10s elapsed]
+oci_bastion_bastion.cfd: Still destroying... [id=<redacted-ocid>, 00m10s elapsed]
+oci_core_instance.node: Still destroying... [id=<redacted-ocid>, 00m20s elapsed]
+oci_bastion_bastion.cfd: Still destroying... [id=<redacted-ocid>, 00m20s elapsed]
+oci_core_instance.node: Still destroying... [id=<redacted-ocid>, 00m30s elapsed]
+oci_bastion_bastion.cfd: Still destroying... [id=<redacted-ocid>, 00m30s elapsed]
+oci_core_instance.node: Still destroying... [id=<redacted-ocid>, 00m40s elapsed]
+oci_bastion_bastion.cfd: Still destroying... [id=<redacted-ocid>, 00m40s elapsed]
+oci_bastion_bastion.cfd: Still destroying... [id=<redacted-ocid>, 00m50s elapsed]
+oci_core_instance.node: Still destroying... [id=<redacted-ocid>, 00m50s elapsed]
+oci_bastion_bastion.cfd: Destruction complete after 57s
+oci_core_instance.node: Still destroying... [id=<redacted-ocid>, 01m00s elapsed]
+oci_core_instance.node: Destruction complete after 1m5s
+oci_core_subnet.private: Destroying... [id=<redacted-ocid>]
+oci_core_subnet.private: Destruction complete after 1s
+oci_core_route_table.private: Destroying... [id=<redacted-ocid>]
+oci_core_security_list.private: Destroying... [id=<redacted-ocid>]
+oci_core_route_table.private: Destruction complete after 1s
+oci_core_nat_gateway.cfd: Destroying... [id=<redacted-ocid>]
+oci_core_security_list.private: Destruction complete after 1s
+oci_core_nat_gateway.cfd: Destruction complete after 1s
+oci_core_vcn.cfd: Destroying... [id=<redacted-ocid>]
+oci_core_vcn.cfd: Destruction complete after 1s
+
+Destroy complete! Resources: 8 destroyed.
+=== Step 3: Post-teardown verification ===
+Remaining drill resources: instances=0 volumes=0 bastions=0 vcns=0
+Baseline intact check: cv-a1=RUNNING cv-vcn=AVAILABLE
+PASS: 0 drill resources remain and cv-a1 + cv-vcn are untouched.

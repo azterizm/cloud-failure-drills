@@ -1,0 +1,13 @@
+infra/terraform.tfvars
+infra/backend.hcl
+infra/.terraform/
+infra/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+.kube/
+*.pem
+*.key
+results/warmup*.json
+.DS_Store
+__pycache__/
+*.pyc
