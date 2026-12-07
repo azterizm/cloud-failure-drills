@@ -15,8 +15,8 @@ All measurements below were captured on a single disposable OCI `VM.Standard.E5.
 | Committed OOM drill (Run 2) | `4,481` requests, `236` failed (`5.27%`), `p95 = 154.6 ms`, `p99 = 294.3 ms` | [drill-oom-k6.json](drill-oom-k6.json), [drill-oom.json](drill-oom.json) |
 | MTTD (nearest 15 s) | **`15 s`** (raw `9.0 s` from `t_oom` at 15s Prometheus eval, `for: 0s`) | [drill-oom.json](drill-oom.json) |
 | MTTR & container restarts | **`4.0 s`** (`t_oom` to pod `Ready`), **`1`** restart (`OOMKilled` at `192Mi`) | [drill-oom.json](drill-oom.json) |
-| Live Loom take (`loom-live`) | Pending recording (committed post-recording) | `results/loom-live.json` |
-| Final same-day teardown | Pending post-recording teardown | `results/destroy-verify.txt` |
+| Live Loom take (`loom-live`) | `4,479` requests, `248` failed (`5.54%`), `p95 = 298.0 ms`, `p99 = 410.6 ms` ([Loom](https://www.loom.com/share/5bf6e97ef86543c6be882fcfee3d3b2c)) | [loom-live.json](loom-live.json) |
+| Final same-day teardown (`7 Dec 2026`) | `instances=0 volumes=0 bastions=0 vcns=0`; `cv-a1=RUNNING`, `cv-vcn=AVAILABLE`; CI key, S3 key, OCIR token, state bucket, and GitHub Secrets deleted | [destroy-verify.txt](destroy-verify.txt) |
 
 ## Reproducibility: Two OOM Drill Runs
 
@@ -27,6 +27,7 @@ Both runs sent `50 req/s` for `90 s` against `POST /check` and flipped `LEAK=1` 
 | Baseline (`LEAK=0`) | 4,501 | 0 | 0.00% | 154.6 ms | 193.4 ms | — | — | — | 0 | None |
 | Drill Run 1 | 4,484 | 246 | 5.49% | 154.8 ms | 282.3 ms | 4.0 s | 9.0 s | 15 s | 1 | `AnswerCheckHigh5xxRate`, `AnswerCheckPodRestarted` |
 | Drill Run 2 (committed) | 4,481 | 236 | 5.27% | 154.6 ms | 294.3 ms | 4.0 s | 9.0 s | 15 s | 1 | `AnswerCheckHigh5xxRate`, `AnswerCheckPodRestarted` |
+| Live Loom take (`loom-live`) | 4,479 | 248 | 5.54% | 298.0 ms | 410.6 ms | — | — | — | — | Recorded live on [Loom](https://www.loom.com/share/5bf6e97ef86543c6be882fcfee3d3b2c) |
 
 ## Caveats and Scope
 

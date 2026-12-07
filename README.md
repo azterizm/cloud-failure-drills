@@ -2,7 +2,7 @@
 
 Applied OCI Terraform, private single-node `k3s` behind an OCI Bastion, a GitHub Actions deploy pipeline over an ephemeral Bastion tunnel, Prometheus/Grafana alerting (`5s` scrape, `15s` evaluation, `for: 0s`), and a measured OOM failure drill.
 
-Full numbers, raw logs, and caveats: **[results/RESULTS.md](results/RESULTS.md)**.
+Full numbers, raw logs, and caveats: **[results/RESULTS.md](results/RESULTS.md)**. Walkthrough recording (7 Dec 2026): **[Loom](https://www.loom.com/share/5bf6e97ef86543c6be882fcfee3d3b2c)**.
 
 ## Architecture
 
@@ -24,12 +24,12 @@ flowchart LR
 ## What It Is Not
 
 - Not EKS/GKE, not HA, not multi-region, not Ansible, not GPU, and not production.
-- Single disposable OCI VM (`VM.Standard.E5.Flex`, 2 OCPU / 16 GB RAM) destroyed after recording via `scripts/destroy_and_verify.sh`.
+- Single disposable OCI VM (`VM.Standard.E5.Flex`, 2 OCPU / 16 GB RAM), **destroyed on 7 Dec 2026** after recording via `scripts/destroy_and_verify.sh` ([results/destroy-verify.txt](results/destroy-verify.txt)).
 
 ## Explicit Tradeoffs
 
 - **No Terraform state locking:** Remote state uses an OCI Object Storage S3-compatible bucket (`cfd-tfstate`) for a single operator without lock configuration.
-- **Static CI credentials:** OCI API key and ephemeral Bastion SSH key are stored in GitHub Actions Secrets (no OIDC path built for a one-week lab) and rotated/deleted upon teardown.
+- **Static CI credentials:** OCI API key and ephemeral Bastion SSH key were stored in GitHub Actions Secrets (no OIDC path built for a one-week lab) and **deleted on 7 Dec 2026** upon teardown.
 - **Private subnet + OCI Bastion:** Tenancy Internet Gateway quota (`1/1`) is held by an existing host (`cv-vcn`), and keeping ports `22` and `6443` off the public internet proves Bastion-tunneled CI deploys.
 
 ## Companion Benchmark
